@@ -90,3 +90,13 @@ VERDICT RULE
 
 DEVIATIONS
 - Any change after data are touched is logged below, with time and reason. It does not overwrite anything above.
+D1 (2026-12-12, before any spectral values were opened):
+- Problem: the fermigbrst browse table has empty flnc_* fields for bn251214377.
+- What exists: the GBM team's catalogue spectral products, glg_scat_all_bn251214377_flnc_{band,comp,sbpl}_v00.fit, are on the trigger FTP.
+- Change: T3 uses the flnc_comp fit from the scat FITS file of each burst (the same pipeline that fills the browse table).
+  - Fallback: Band, if Comp is absent.
+- Unchanged: the T3 bars. T3 is UNDETERMINED only if no scat fit exists.
+- Control spectral null f_spec: uses the browse-table flnc_comp values, which come from the same pipeline.
+- Light-curve detectors: from the catalogue bcat_detector_mask (14 bits n0..nb, b0, b1, leading zeros dropped).
+  - 251115A -> n6, n7, n8.
+  - 251214B -> n3, n4.
