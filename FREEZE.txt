@@ -112,3 +112,11 @@ D3 (2026-12-12): bug fix in T1 code, logged after the first run showed it.
 - The fix: the 90% radius for a 2D Gaussian is 2.146 sigma. The combined radius is now 2.146 × sqrt(4.1^2 + 3.7^2 + 9.3^2 + 3.7^2) = 24.5 deg.
 - First-run output (buggy): GBM separation 14.8 deg against 11.4 deg, which gave T1 = FAIL.
 - The frozen bar ("mutually consistent at 90%") is unchanged. Both outcomes are reported in REPORT.md.
+D4 (2026-12-12, requested by the orchestrator session; added before the T5 null was run). These are exploratory add-ons; the verdict rule is unchanged.
+- (e) Shape-class stratified null. Repeat null (b) using only pairs that meet both conditions:
+  - Same peak class. Count peaks with scipy find_peaks on the 256 ms net rate in the T90 window, with prominence ≥ 3 sigma of the bin.
+    "Multi" means ≥ 2 peaks; "single" means 1 peak. The target 251115A's class is reported.
+  - T90 ratio ≤ 2.
+  Report f_LC_obs and f_LC_pass for multi–multi pairs and for single–single pairs.
+  Also report N_exp with the multi–multi f_LC_obs, if the target is multi-peaked.
+- (f) The 6 positional-overlap pairs from T5(d) get the same T2 statistic (CTIME, mask NaIs) and the same T3 comparison (browse-table Comp fits).
