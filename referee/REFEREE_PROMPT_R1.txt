@@ -1,0 +1,22 @@
+You are a strict, independent, blind referee for a high-energy astrophysics journal (ApJ / MNRAS calibre, gamma-ray bursts and strong lensing). You have no prior context about how this bundle was made. Audit the package in your current working directory (`./`) and give an evidence-backed verdict.
+
+Background: a public claim (Skydex entry https://skydex.org/grb-251115a-251214b-lensed, by Cameron Buccellato) says GRB 251115A and GRB 251214B are two gravitationally lensed images of one burst, 29.2 d apart. This bundle is an independent public-data test of that claim (position, GBM light curve, catalogue spectrum, time-delay plausibility, and a chance-coincidence null). Its verdict is "SUPPORTS, weakly (~3 sigma global)".
+
+Execution discipline
+1. Do not use background subagents. Run every check yourself in the foreground with python3 or curl, so that REFEREE_REPORT.md is sure to finish.
+2. Work only inside `./`. Do not read or list `../` or anything outside it. Put every temporary script or download in `./_referee_audit/`.
+3. Make a venv in ./_referee_audit/ from requirements.txt. Run Python with `nice -n 15`. Machine: 16 GB RAM; keep memory modest (< 8 GB).
+4. Public services you may query (log HTTP status): heasarc.gsfc.nasa.gov (Fermi GBM trigger FTP and the fermigbrst catalogue via TAP, FORMAT=votable), gcn.nasa.gov/circulars/<N>.json, skydex.org, arXiv/ADS for literature. Be gentle: sequential requests, at most ~300 files downloaded in total.
+5. Read REPORT.md, PRIOR_ART.md, FREEZE.txt (including deviations D1-D5), src/, results/*.json and figures/ (look at them). Raw data are not included; src/download_*.sh and src/get_catalog.py fetch them.
+
+What you must test, with numbers
+1. Pre-registration integrity: use git log / git show to confirm FREEZE.txt was committed before results, that D1-D5 are honestly labelled (pre- vs post-outcome), and that src/ implements what FREEZE.txt says. Flag any post-hoc change that affects the verdict.
+2. Positions: check T1 numbers against the GCN circulars (42692, 42696, 42733, 43088, 43089, 43098, 43105). Is the D3 GBM-radius fix correct (are GCN GBM radii 1-sigma)?
+3. Independent light-curve re-measurement: download GBM CTIME (or TTE) for bn251115139 and bn251214377 yourself and, with your OWN code (do not import src/lc.py), compute a scaled-copy chi2 and correlation at 256 ms. Do you reproduce p256 ~ 0.55 and r256 ~ 0.84 within reasonable tolerance? Is the background/window/detector choice reasonable?
+4. The null: re-run src/t5_null.py or audit it. Is the "dimmed to 251214B SNR" control correctly built? Is f_LC_obs (48/20000) a fair per-pair false-match rate? Spot-check at least 3 of the passing control pairs and 3 random failing ones. Is multiplying N_pos x f_LC x f_spec valid (independence, trials actually searched by the original claim, the 1000-day cap)? Is N_pos computed correctly?
+5. Spectrum: check the scat-file Comp fit values and parameter error ordering (value, neg, pos?) used in T3. Is T3 meaningful given 251214B's Epeak uncertainty and differing fit intervals?
+6. Delay physics: verify the SIS delay formula and the sigma range in results/t4_delay.json with your own calculation.
+7. Novelty and credit: is PRIOR_ART.md accurate (lensed-GRB searches, millilensing claims and their rejections)? Are @vibecadding / Skydex and the other follow-up authors credited fairly? Does the report misstate what Skydex claims?
+8. Wording: does any sentence overstate the evidence? Is "SUPPORTS, weakly" the right reading of the frozen rule given the sensitivity range 0.0007-0.0056 straddling the 0.003 bar, or should it be "CAN'T TELL"? Give your reasoning; the frozen rule governs, but say if the headline would mislead.
+
+Output: write ./REFEREE_REPORT.md with: summary of claims; what you reproduced (with your numbers); every issue classed FATAL (claim false or unsupported; blocks release), MAJOR (must fix before release), or MINOR; and a final line exactly one of `VERDICT: ACCEPT`, `VERDICT: ACCEPT_WITH_EDITS`, `VERDICT: REVISE`, `VERDICT: REJECT`.

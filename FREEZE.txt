@@ -124,3 +124,13 @@ D5 (2026-12-12, POST-OUTCOME sensitivity checks; they do not change the frozen v
 - (s1) Target-specific spectral null: the fraction of control bursts whose catalogue Comp centre values, given 251214B's uncertainties (sigma_logEp = 0.305, sigma_alpha = 0.097), pass the T3 bar against 251115A.
 - (s2) Positional trials without the 1000 d cap (1 d to the full mission).
 - (s3) The combined worst case, (s1) × (s2).
+D6 (2026-12-12, referee R1 major M1; a correction to match the frozen text, made after the outcome):
+- The problem: T5(d) froze "error radius <= 1 deg (non-GBM-only localisation)", but the code applied only error_radius <= 1.0.
+- What the referee found: fermigbrst holds 202 bursts at exactly 1.000 deg. That is the GBM statistical-radius floor for GBM-only positions.
+- The fix: the code now uses error_radius < 0.999, which excludes those GBM-only localisations.
+- What this changes: N_pos, N_exp, the D4(f) pair list and the D5 table are re-run. The earlier numbers stay in the git history and in REFEREE_REPORT_R1.md.
+- Also in this revision:
+  - D4(f) is relabelled. Its five pairs are GBM-only 1.000-deg pairs outside the frozen sample.
+  - The light-curve statistics use one function (compare_fast) throughout.
+  - The stretch fit now lives in committed code (src/t2_stretch.py).
+  - The LC-spectrum correlation is measured from the null pairs.

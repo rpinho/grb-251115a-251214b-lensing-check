@@ -84,7 +84,7 @@ def main():
         o = lc.compare_fast(X, Y, X["win"], X["t90"] / 2)
         if o is None: continue
         fb.append((float(o["p256"]), float(o["r256"]), float(o["p64"]), Y["net"] / X["net"],
-                   X["npk"], Y["npk"], max(X["t90"], Y["t90"]) / min(X["t90"], Y["t90"])))
+                   X["npk"], Y["npk"], max(X["t90"], Y["t90"]) / min(X["t90"], Y["t90"]), i, j))
     fb = np.array(fb)
     b_pass_bar = (fb[:, 0] >= 0.01) & (fb[:, 2] >= 0.01)
     b_pass_obs = (fb[:, 0] >= p_obs) & (fb[:, 1] >= r_obs)
@@ -101,6 +101,27 @@ def main():
     I, J = np.triu_indices(ns, 1)
     zE = np.abs(sp[I, 0] - sp[J, 0]) / np.hypot(sp[I, 1], sp[J, 1]); zA = np.abs(sp[I, 2] - sp[J, 2]) / np.hypot(sp[I, 3], sp[J, 3])
     f_spec = float(np.mean((zE <= 2) & (zA <= 2)))
+    # LC-spectrum correlation inside the light-curve null pairs (referee M3c)
+    spec_by = {}
+    for r_ in rows:
+        try:
+            e, ep, en, a, ap, an = (float(r_[k]) for k in ["flnc_comp_epeak", "flnc_comp_epeak_pos_err", "flnc_comp_epeak_neg_err", "flnc_comp_index", "flnc_comp_index_pos_err", "flnc_comp_index_neg_err"])
+            if all(np.isfinite([e, ep, en, a, ap, an])) and e > 0 and e - en > 0:
+                spec_by[r_["trigger_name"]] = (np.log10(e), (np.log10(e + ep) - np.log10(e - en)) / 2, a, (ap + an) / 2)
+        except ValueError:
+            pass
+    sp_pass = np.full(len(fb), np.nan)
+    for q, row_ in enumerate(fb):
+        n1, n2 = bursts[int(row_[7])]["name"], bursts[int(row_[8])]["name"]
+        if n1 in spec_by and n2 in spec_by:
+            u, v = spec_by[n1], spec_by[n2]
+            sp_pass[q] = float(abs(u[0] - v[0]) / np.hypot(u[1], v[1]) <= 2 and abs(u[2] - v[2]) / np.hypot(u[3], v[3]) <= 2)
+    hs = np.isfinite(sp_pass)
+    corr = dict(n_with_spec=int(hs.sum()),
+                spec_rate_given_LCbar_pass=float(np.nanmean(sp_pass[hs & b_pass_bar])), spec_rate_given_LCbar_fail=float(np.nanmean(sp_pass[hs & ~b_pass_bar])),
+                n_LCobs_pass_with_spec=int((hs & b_pass_obs).sum()), spec_rate_given_LCobs_pass=float(np.nanmean(sp_pass[hs & b_pass_obs])) if (hs & b_pass_obs).any() else None,
+                joint_LCobs_and_spec=int(np.nansum(sp_pass[hs & b_pass_obs])), joint_rate=float(np.nansum(sp_pass[hs & b_pass_obs]) / hs.sum()))
+    corr["ratio_pass_fail"] = corr["spec_rate_given_LCbar_pass"] / corr["spec_rate_given_LCbar_fail"]
     # D4 (e) stratified
     tA = dict(t=A["t"]); npkA = npeaks(A["t"], A["rate"], A["var"], (-0.512, -0.512 + 12.8))
     npkB = npeaks(B["t"], B["rate"], B["var"], (-0.512, -0.512 + 15.36))
@@ -142,7 +163,8 @@ def main():
                b_n=int(len(fb)), b_pass_bar=int(b_pass_bar.sum()), f_LC_pass=float(b_pass_bar.mean()),
                b_pass_obs=int(b_pass_obs.sum()), f_LC_obs=float(b_pass_obs.mean()), f_LC_obs_ub95=ub(int(b_pass_obs.sum()), len(fb)),
                spec_n_bursts=ns, spec_n_pairs=int(len(I)), f_spec=f_spec, N_pos=Npos,
-               npeaks_target_A=npkA, npeaks_target_B=npkB, peak_class_hist=peak_hist, stratified=strat, overlap_pairs=ovres)
+               npeaks_target_A=npkA, npeaks_target_B=npkB, peak_class_hist=peak_hist, stratified=strat, overlap_pairs=ovres, lc_spec_correlation=corr,
+               overlap_pairs_note='GBM-only 1.000 deg pairs, outside the frozen T5(d) sample (D6); shown for illustration only')
     mm = strat["multi_multi"]
     if mm["n"]:
         k_, n_ = mm["pass_obs"], mm["n"]

@@ -1,8 +1,8 @@
 # Prior art: lensed gamma-ray bursts (compiled 2026-12-12, before data were touched)
 
 ## The claim under test
-- **Source:** Skydex entry `grb-251115a-251214b-lensed`, by Cameron Buccellato (GitHub @astronomy-AI; X @vibecadding).
-  - Posted 2026-12-12 01:03 UTC, commit 983dbfc.
+- **Source:** Skydex entry `grb-251115a-251214b-lensed`, by Cameron Buccellato (GitHub @astronomy-AI). It was shared on X by @vibecadding.
+  - Dates: discovered 2026-12-11; posted 2026-12-12 01:03 UTC, commit 983dbfc.
   - Ten follow-ups on the page so far: Josh Bloom (GBM-vs-GBM reanalysis), Joshua Wolk (several audits), James Guillochon (literature review) and Varun Mathur (audit).
 - **Claim:** GRB 251115A (bn251115139) and GRB 251214B (bn251214377, Swift BAT trigger 1423875) are two images of one burst.
   - Delay: 29.235 d.
@@ -18,16 +18,21 @@ All of these were null:
 - Veres et al. 2009 and Davidson et al. 2011 (early GBM).
 - Ahlgren & Larsson 2020 (arXiv:2006.07095): 2,700 GBM GRBs over 11 yr, staged cuts on position, time-averaged spectrum and duration, then light curve, then time-resolved spectra.
   - No convincing candidate. Three possible pairs were judged likely spurious.
-  - Goldstein et al. 2011 mentioned GRB 080804A / 081109A, which failed the spectral cut.
+  - Goldstein et al. 2011 mentioned GRB 080804A / 081109A, which failed the spectral cut (as cited by Ahlgren & Larsson 2020).
 - Swift/XRT × galaxy-cluster cross-match (arXiv:2604.06311, 2026): 17 cluster-lensed (singly imaged, magnified) candidates, but no multiply imaged pair.
 - Expected rate of galaxy-scale strong lensing: about 1 in 10^3 GRBs (Mao 1992; Oguri 2019). Over the GBM era that is about 1–3 pairs, if both images were detected.
 
 ## Millilensing "echo" claims within one burst (seconds apart): none survived re-testing
 - The candidates: GRB 950830 (Paynter et al. 2021), GRB 200716C (Wang et al. 2021; Yang et al. 2021), GRB 210812A, 090717A, 081122A, 081126A and 110517B.
 - The re-tests:
-  - Mukherjee & Nemiroff (arXiv:2301.09436) reject 200716C at about 3.1σ (χ² light-curve test).
+  - Mukherjee & Nemiroff (arXiv:2301.09436) find light-curve differences at 3.0σ (GRB 950830), 8.3σ (090717A) and 8.3σ (200716C).
+    The hardness test also fails for 950830 and 090717A.
   - arXiv:2508.21413 re-tests six candidates. Each fails at least one χ² light-curve or count-hardness test.
 - **Lesson for false positives:** two GRB pulses or bursts often look alike at the precision of a correlation coefficient. χ² tests at matched SNR, and time-resolved hardness, are what rejected earlier claims. A faint copy passes χ² easily because of Poisson noise, so the null must be built at matched SNR.
+
+## Review
+- Levan, Gompertz & Smith 2025 (arXiv:2503.19977) review lensing searches in GRBs.
+  - They note that structured jets can vary on small enough scales that lensed GRB images need not be identical.
 
 ## Consequences for this test (fixed before data)
 1. **Look-elsewhere effect.** The candidate was picked as the best of about 6.5M pairs. A per-pair p-value has to be multiplied by the number of pairs that were searched with comparable positional constraints.

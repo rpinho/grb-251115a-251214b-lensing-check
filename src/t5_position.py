@@ -4,7 +4,7 @@ from astropy.table import Table
 t = Table.read("raw/fermi/fermigbrst.csv")
 e = np.asarray(t["error_radius"], float); ra = np.radians(np.asarray(t["ra"], float)); de = np.radians(np.asarray(t["dec"], float))
 mjd = np.asarray(t["trigger_time"], float)
-m = (e <= 1.0) & np.isfinite(e)
+m = (e < 0.999) & np.isfinite(e)   # D6: exclude the GBM-only 1.000 deg floor
 ra, de, e, mjd, nm = ra[m], de[m], e[m], mjd[m], np.asarray(t["trigger_name"])[m]
 o = np.argsort(mjd); ra, de, e, mjd, nm = ra[o], de[o], e[o], mjd[o], nm[o]
 N = len(e)
@@ -21,7 +21,7 @@ comb = np.sqrt(e[:, None] ** 2 + e[None, :] ** 2)
 tight = pair & (comb <= 0.3601)
 Npos_tight = float(area[tight].sum())
 ov_tight = ov & tight
-# T1 numbers
+# T1 numbers. GBM radii are 68% containment radii (r68); 90% = 1.42 r68 for a 2D Gaussian (referee m1).
 def angsep(a1, d1, a2, d2):
     a1, d1, a2, d2 = map(np.radians, (a1, d1, a2, d2))
     return np.degrees(np.arccos(np.sin(d1) * np.sin(d2) + np.cos(d1) * np.cos(d2) * np.cos(a1 - a2)))
@@ -36,7 +36,8 @@ res = dict(
     T1_sep_251214B_from_Src4_arcsec=float(angsep(*src4[:2], *xrt) * 3600), T1_Src4_r90_arcsec=14.1,
     T1_GBM_sep_deg=float(angsep(*gbmA[:2], *gbmB[:2])),
     T1_GBM_comb1sig_deg=float(np.sqrt(gbmA[2] ** 2 + 3.7 ** 2 + gbmB[2] ** 2 + 3.7 ** 2)),
-    T1_GBM_comb90_deg=float(2.146 * np.sqrt(gbmA[2] ** 2 + 3.7 ** 2 + gbmB[2] ** 2 + 3.7 ** 2)),
+    T1_GBM_comb90_deg_gauss=float(2.146 * np.sqrt(gbmA[2] ** 2 + 3.7 ** 2 + gbmB[2] ** 2 + 3.7 ** 2)),
+    T1_GBM_comb90_deg=float(1.42 * np.sqrt(gbmA[2] ** 2 + 3.7 ** 2 + gbmB[2] ** 2 + 3.7 ** 2)),
     T1_GBM_A_offset_from_LAT_deg=float(angsep(*gbmA[:2], *lat[:2])), T1_GBM_B_offset_from_XRT_deg=float(angsep(*gbmB[:2], *xrt)),
     T1_area_fraction_LAT=float(np.pi * 0.36 ** 2 / 41252.96),
 )
