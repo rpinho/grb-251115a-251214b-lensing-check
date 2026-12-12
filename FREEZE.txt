@@ -100,3 +100,10 @@ D1 (2026-12-12, before any spectral values were opened):
 - Light-curve detectors: from the catalogue bcat_detector_mask (14 bits n0..nb, b0, b1, leading zeros dropped).
   - 251115A -> n6, n7, n8.
   - 251214B -> n3, n4.
+D2 (2026-12-12, implementation detail, decided before any light-curve statistic was computed):
+- Native CTIME bins are 0.256 s before trigger and 0.064 s after it, with occasional 0.125 s bins.
+- 256 ms grid: native counts are shared out in proportion to time overlap.
+- 64 ms chi2: only fine bins whose native bin is ≤ 0.065 s wide are used, in both bursts after the shift.
+- Background: the polynomial is fixed at order 2, on the frozen windows.
+- Detectors: "3 brightest" means the 3 mask NaIs with the most net counts (ch1–4) in the window.
+- Rates are corrected for deadtime (counts / EXPOSURE). Variance = counts / EXPOSURE^2.
