@@ -1,0 +1,45 @@
+{
+ "bn251115139": {
+  "interval": [
+   -1.024,
+   12.288
+  ],
+  "epeak": 75.4655990600586,
+  "epeak_neg": 6.519383907318115,
+  "epeak_pos": 7.255843639373779,
+  "alpha": -1.4068671464920044,
+  "alpha_neg": 0.021522708237171173,
+  "alpha_pos": 0.02221960946917534,
+  "energy_fluence": 2.6088048343808623e-06,
+  "dets": [
+   "NAI_08",
+   "NAI_07",
+   "NAI_06",
+   "BGO_01"
+  ]
+ },
+ "bn251214377": {
+  "interval": [
+   -1.024,
+   5.12
+  ],
+  "epeak": 282.22564697265625,
+  "epeak_neg": 123.9540786743164,
+  "epeak_pos": 360.921875,
+  "alpha": -1.5595991611480713,
+  "alpha_neg": 0.08970005065202713,
+  "alpha_pos": 0.10364675521850586,
+  "energy_fluence": 9.472105944041687e-07,
+  "dets": [
+   "NAI_04",
+   "NAI_03",
+   "NAI_08",
+   "BGO_00"
+  ]
+ },
+ "z_logEpeak": 1.865876883004408,
+ "z_alpha": 1.5409332147172554,
+ "T3": "PASS",
+ "fluence_ratio_scat": 2.754197271222351,
+ "note": "Fit intervals differ (251214B catalogue interval covers only -1.0..5.1 s). GCN 43120 preliminary 251214B Epeak 1280+-80 keV (-0.6..9.9 s); GCN 42792 251115A Band Epeak 36+-6 keV."
+}

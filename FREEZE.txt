@@ -120,3 +120,7 @@ D4 (2026-12-12, requested by the orchestrator session; added before the T5 null 
   Report f_LC_obs and f_LC_pass for multi–multi pairs and for single–single pairs.
   Also report N_exp with the multi–multi f_LC_obs, if the target is multi-peaked.
 - (f) The 6 positional-overlap pairs from T5(d) get the same T2 statistic (CTIME, mask NaIs) and the same T3 comparison (browse-table Comp fits).
+D5 (2026-12-12, POST-OUTCOME sensitivity checks; they do not change the frozen verdict, and are reported beside it):
+- (s1) Target-specific spectral null: the fraction of control bursts whose catalogue Comp centre values, given 251214B's uncertainties (sigma_logEp = 0.305, sigma_alpha = 0.097), pass the T3 bar against 251115A.
+- (s2) Positional trials without the 1000 d cap (1 d to the full mission).
+- (s3) The combined worst case, (s1) × (s2).

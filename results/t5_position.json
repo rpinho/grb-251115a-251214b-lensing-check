@@ -1,0 +1,29 @@
+{
+ "n_well_localised": 1119,
+ "n_pairs_1to1000d": 170722,
+ "N_pos_expected": 5.4864808328611465,
+ "n_overlapping_pairs": 6,
+ "N_pos_expected_tight": 0.1092055106179333,
+ "n_pairs_tight": 94481,
+ "n_overlapping_tight": 1,
+ "overlapping_tight_examples": [
+  [
+   "bn251115139",
+   "bn251214377",
+   29.237677799996163,
+   0.034863659953260864,
+   0.36000034722205476
+  ]
+ ],
+ "T1_sep_251214B_from_LAT_deg": 0.0347852821820701,
+ "T1_LAT_r90_deg": 0.36,
+ "T1_sep_251214B_from_Src4_arcsec": 10.427438668235917,
+ "T1_Src4_r90_arcsec": 14.1,
+ "T1_GBM_sep_deg": 14.796146165549562,
+ "T1_GBM_comb1sig_deg": 11.43153532995459,
+ "T1_GBM_comb90_deg": 24.53207481808255,
+ "T1_GBM_A_offset_from_LAT_deg": 6.347384771914466,
+ "T1_GBM_B_offset_from_XRT_deg": 9.35585146828743,
+ "T1_area_fraction_LAT": 9.869604700007883e-06,
+ "T1": "PASS"
+}

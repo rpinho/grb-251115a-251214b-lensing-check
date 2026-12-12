@@ -1,0 +1,25 @@
+{
+ "dt_range_sigma150_350": [
+  2.8881487645477195,
+  649.1770541416244
+ ],
+ "dt_range_sigma100_400": [
+  0.5704985213921419,
+  1107.4673943207388
+ ],
+ "sigma_needed_29d_range": [
+  160.0,
+  270.0
+ ],
+ "sigma_for_29d_zL0.702_zS1.5": 190.10000000000002,
+ "thetaE_arcsec_zS1.5": 0.4423936329002898,
+ "image_sep_arcsec_zS1.5": 0.8847872658005796,
+ "sigma_for_29d_zL0.702_zS2.0": 181.10000000000002,
+ "thetaE_arcsec_zS2.0": 0.48725352883308914,
+ "image_sep_arcsec_zS2.0": 0.9745070576661783,
+ "sigma_for_29d_zL0.702_zS3.0": 174.0,
+ "thetaE_arcsec_zS3.0": 0.5281199712386397,
+ "image_sep_arcsec_zS3.0": 1.0562399424772795,
+ "T4": "PASS",
+ "leading_image_brighter": true
+}
