@@ -28,4 +28,4 @@ FREEZE.txt records every change as a deviation (D6 and D7).
 - Stale notes and labels fixed.
 - The second frozen estimate (f_a) is now reported.
 
-**Still open:** the X post URL for "@vibecadding".
+**After release prep:** the "@vibecadding" credit is sourced to Josh Wolk's post (https://x.com/joshuawolk/status/2131791970401910930).

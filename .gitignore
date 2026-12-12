@@ -2,3 +2,8 @@ raw/
 .venv/
 __pycache__/
 referee/_audit/
+LAUNCH_FACTS.md
+_zenodo/
+results/download.log
+results/locsrc.log
+results/t5_null.log

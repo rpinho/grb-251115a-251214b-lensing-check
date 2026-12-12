@@ -11,12 +11,11 @@ srows="\n".join(f"| {r['label']} | {r['N_exp']:.1e} | {r['p']:.1e} | {r['z_one_s
 ncross=sum(r['p']>0.003 for r in T)
 R=f"""# An independent public-data test of the lensed-GRB claim GRB 251115A / GRB 251214B
 
-**Status: blind referee round 2 returned ACCEPT_WITH_EDITS, and those edits are applied here. Not released.**
+**Status: three blind referee rounds; the last returned ACCEPT_WITH_EDITS, and those edits are applied. Not peer-reviewed.**
 
 **Claim credit.**
-- The claim was made by Cameron Buccellato (GitHub @astronomy-AI) on Skydex: [skydex.org/grb-251115a-251214b-lensed](https://skydex.org/grb-251115a-251214b-lensed).
+- The claim was made by Cameron Buccellato (Skydex finder; GitHub @astronomy-AI), who posts as @vibecadding on X according to [Josh Wolk's post](https://x.com/joshuawolk/status/2131791970401910930). The Skydex entry is [skydex.org/grb-251115a-251214b-lensed](https://skydex.org/grb-251115a-251214b-lensed).
   - Discovered 2026-12-11; posted 2026-12-12 01:03 UTC; commit 983dbfc.
-  - It was shared on X by @vibecadding.
 - The claim: GRB 251115A and GRB 251214B are two images of one burst, lensed by a foreground galaxy, 29.235 d apart.
 - The Skydex page already carries ten follow-ups, among them:
   - Josh Bloom's GBM-vs-GBM reanalysis;

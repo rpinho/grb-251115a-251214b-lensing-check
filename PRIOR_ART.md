@@ -1,7 +1,7 @@
 # Prior art: lensed gamma-ray bursts (compiled 2026-12-12 before data were touched; revised after referee R1)
 
 ## The claim under test
-- **Source:** Skydex entry `grb-251115a-251214b-lensed`, by Cameron Buccellato (GitHub @astronomy-AI). It was shared on X by @vibecadding.
+- **Source:** Skydex entry `grb-251115a-251214b-lensed`, by Cameron Buccellato (Skydex finder; GitHub @astronomy-AI). Cameron Buccellato posts as @vibecadding on X, according to Josh Wolk's post (https://x.com/joshuawolk/status/2131791970401910930).
   - Dates: discovered 2026-12-11; posted 2026-12-12 01:03 UTC, commit 983dbfc.
   - Ten follow-ups on the page so far: Josh Bloom (GBM-vs-GBM reanalysis), Joshua Wolk (several audits), James Guillochon (literature review) and Varun Mathur (audit).
 - **Claim:** GRB 251115A (bn251115139) and GRB 251214B (bn251214377, Swift BAT trigger 1423875) are two images of one burst.
