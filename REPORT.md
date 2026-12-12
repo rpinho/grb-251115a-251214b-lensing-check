@@ -20,7 +20,7 @@
 
 **Under the frozen rule: SUPPORTS, weakly.**
 - The gamma-ray and position data are consistent with lensing.
-- An unrelated pair this good is rare: p ≈ 1e-04 to 3e-03, about 2.8σ to 3.6σ one-sided, depending on the assumptions in Section 6. Treat this as an order-of-magnitude estimate.
+- An unrelated pair this good is rare: p ≈ 1.5e-4 to 2.7e-3, about 2.8σ to 3.6σ one-sided, depending on the assumptions in Section 6. Treat this as an order-of-magnitude estimate.
 - This does not confirm lensing.
 - The Skydex headline of 5.5σ to 6.9σ rests mostly on evidence not tested here: the Swift-XRT "Source 4" association, the UVOT "Image 1" and the VLT lens galaxy.
 
