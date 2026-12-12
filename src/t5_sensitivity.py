@@ -23,7 +23,7 @@ Npos_nocap = float((np.pi * (e[:, None] ** 2 + e[None, :] ** 2) / 41252.96)[pair
 Np = json.load(open("results/t5_position.json"))["N_pos_expected"]; fLC = r["f_LC_obs"]; fLC_hi = 0.0035; fsp = r["f_spec"]
 corr = r["lc_spec_correlation"]["spec_rate_given_LCobs_pass"] / fsp   # N1: P(spec | LC as good as observed) / P(spec)
 rows = [
-    ("frozen (D6-corrected sample, 1-1000 d)", Np, fLC, fsp, 1, 1),
+    ("frozen (D7 sample, 1-1000 d)", Np, fLC, fsp, 1, 1),
     ("no 1000 d cap", Npos_nocap, fLC, fsp, 1, 1),
     ("no cap + spectral null at 251214B precision (s1)", Npos_nocap, fLC, f_spec_t, 1, 1),
     ("no cap + s1 + LC-spectrum correlation", Npos_nocap, fLC, f_spec_t, corr, 1),

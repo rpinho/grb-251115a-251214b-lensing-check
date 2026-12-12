@@ -164,7 +164,7 @@ def main():
                b_pass_obs=int(b_pass_obs.sum()), f_LC_obs=float(b_pass_obs.mean()), f_LC_obs_ub95=ub(int(b_pass_obs.sum()), len(fb)),
                spec_n_bursts=ns, spec_n_pairs=int(len(I)), f_spec=f_spec, N_pos=Npos,
                npeaks_target_A=npkA, npeaks_target_B=npkB, peak_class_hist=peak_hist, stratified=strat, overlap_pairs=ovres, lc_spec_correlation=corr,
-               overlap_pairs_note='GBM-only 1.000 deg pairs, outside the frozen T5(d) sample (D6); shown for illustration only')
+               overlap_pairs_note='Pairs at the 1.000 deg floor: bn241223506/bn251118855 is in the D7 sample (LAT position); the other four involve GBM-only positions and are illustration only')
     mm = strat["multi_multi"]
     if mm["n"]:
         k_, n_ = mm["pass_obs"], mm["n"]

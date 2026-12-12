@@ -146,7 +146,7 @@
   "joint_rate": 0.0004959394953815635,
   "ratio_pass_fail": 1.3837447354315813
  },
- "overlap_pairs_note": "GBM-only 1.000 deg pairs, outside the frozen T5(d) sample (D6); shown for illustration only",
+ "overlap_pairs_note": "Pairs at the 1.000 deg floor: bn241223506/bn251118855 is in the D7 sample (LAT position); the other four involve GBM-only positions and are illustration only",
  "N_exp_multi": 8.448510959535947e-05,
  "N_exp_multi_ub95": 0.0001196518036533321,
  "p_global_multi_ub95": 0.00011964464566172062,

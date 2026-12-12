@@ -146,3 +146,5 @@ D7 (2026-12-12, after referee R2, post-outcome corrections):
 - Correlation factor:
   - Now P(spec | LC as good as observed) / P(spec), replacing the T2-bar-based ratio.
   - Also added: the 95% upper bound on the empirical joint rate.
+- Superseded: D6's statement that all five D4(f) pairs are GBM-only. One pair, bn241223506 / bn251118855, is in the sample (LAT position).
+- Credit, the "@vibecadding" handle: it belongs to the X account that shared the claim. The Skydex author is Cameron Buccellato (GitHub @astronomy-AI).

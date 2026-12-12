@@ -143,6 +143,7 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 | (c') light curve as good as observed AND spectrum passing, measured jointly in the null pairs | {c['joint_LCobs_and_spec']} / {c['n_with_spec']} = {c['joint_rate']:.1e}, {c['joint_rate']/(n['f_LC_obs']*n['f_spec']):.1f}× the product of the separate rates |
 | (d) positional trials: expected chance overlaps, pairs 1–1000 d apart | N_pos = {p['N_pos_expected']:.3f}; observed overlaps: {p['n_overlapping_pairs']} (this pair, and bn241223506 / bn251118855) |
 | **N_exp = N_pos × f_LC_obs × f_spec (frozen)** | **{fr['N_exp']:.1e}** |
+| second frozen estimate, f_a in place of f_LC_obs | {n['N_exp_a']:.1e} (0 passes); with f_a's 95% upper bound: {n['N_exp_a_ub95']:.1e} |
 
 **Position alone carries no significance.**
 - The chance of at least one overlap by accident is 1 − e^(−{p['N_pos_expected']:.2f}) = {1-2.718281828**(-p['N_pos_expected']):.2f}. That agrees with Skydex's own p_global,LAT = 0.569.
@@ -171,7 +172,7 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 
 **How the rows are built.**
 - **"No cap":** counts all delays, which matches the search Skydex actually ran (Δt ≥ 1 d, no upper limit).
-- **"LC–spectrum correlation":** the factor P(spectrum passes | light curve as good as observed) / P(spectrum passes) = {s['lc_spec_corr_factor']:.2f}, measured in the null pairs.
+- **"LC–spectrum correlation":** the factor P(spectrum passes | light curve as good as observed) / P(spectrum passes) = {s['lc_spec_corr_factor']:.2f}, measured in the null pairs. The denominator is the catalogue-pair f_spec; the spectral pass rate inside the null pairs gives 2.18 instead (under 2% difference).
 - **"×2 Swift-only":** a rough allowance for trials not counted here:
   - Swift bursts absent from the GBM catalogue;
   - bursts with public LAT positions that fermigbrst records as GBM, about +17% in N_pos per referee R2.
