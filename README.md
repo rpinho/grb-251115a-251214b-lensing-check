@@ -1,5 +1,8 @@
 # Are GRB 251115A and GRB 251214B the same burst? An independent gamma-ray check
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25134301.svg)](https://doi.org/10.5281/zenodo.25134301)
+[![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
+
 An independent test, using public data only, of the Skydex claim that two gamma-ray bursts 29 days apart are images of one burst lensed by a foreground galaxy.
 
 ## The claim

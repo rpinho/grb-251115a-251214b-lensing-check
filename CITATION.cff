@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use this check, please cite it as below, and credit Cameron Buccellato (Skydex) for the claim and NASA Fermi GBM for the data."
+title: "An independent gamma-ray check of the lensed-GRB claim GRB 251115A / GRB 251214B"
+abstract: >-
+  Public-data test of the Skydex claim that GRB 251115A and GRB 251214B are two
+  lensed images of one burst, 29.2 d apart. Position, GBM light curve, catalogue
+  spectrum and delay plausibility pass frozen bars; the chance rate for an
+  unrelated pair this good is 1.8e-4 (about 3.6 sigma) under the frozen rule and
+  2.5-3.6 sigma across variants. Supports lensing weakly; does not confirm it.
+  Produced by AI agents under the author's direction and checked by three blind
+  clean-room referee rounds. Not peer-reviewed.
+type: dataset
+doi: "10.5281/zenodo.25134301"
+repository-code: "https://github.com/rpinho/grb-251115a-251214b-lensing-check"
+date-released: "2026-12-12"
+version: "1.0.0"
+authors:
+  - family-names: Pinho
+    given-names: Ricardo
+    orcid: "https://orcid.org/0009-0006-2744-2599"
+license: CC-BY-4.0
+keywords:
+  - gamma-ray bursts
+  - gravitational lensing
+  - Fermi GBM
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25134302"
+    description: "v1.0.0"
+  - type: doi
+    value: "10.5281/zenodo.25134301"
+    description: "All versions (concept DOI)"
