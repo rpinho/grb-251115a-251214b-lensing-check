@@ -107,3 +107,8 @@ D2 (2026-12-12, implementation detail, decided before any light-curve statistic 
 - Background: the polynomial is fixed at order 2, on the frozen windows.
 - Detectors: "3 brightest" means the 3 mask NaIs with the most net counts (ch1–4) in the window.
 - Rates are corrected for deadtime (counts / EXPOSURE). Variance = counts / EXPOSURE^2.
+D3 (2026-12-12): bug fix in T1 code, logged after the first run showed it.
+- The bug: the GBM radii in GCN 42692 and 43088 are 1-sigma statistical (the GBM convention), but the code treated the quadrature sum as a 90% radius.
+- The fix: the 90% radius for a 2D Gaussian is 2.146 sigma. The combined radius is now 2.146 × sqrt(4.1^2 + 3.7^2 + 9.3^2 + 3.7^2) = 24.5 deg.
+- First-run output (buggy): GBM separation 14.8 deg against 11.4 deg, which gave T1 = FAIL.
+- The frozen bar ("mutually consistent at 90%") is unchanged. Both outcomes are reported in REPORT.md.
