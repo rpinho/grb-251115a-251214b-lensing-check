@@ -1,4 +1,4 @@
-# Prior art: lensed gamma-ray bursts (compiled 2026-12-12, before data were touched)
+# Prior art: lensed gamma-ray bursts (compiled 2026-12-12 before data were touched; revised after referee R1)
 
 ## The claim under test
 - **Source:** Skydex entry `grb-251115a-251214b-lensed`, by Cameron Buccellato (GitHub @astronomy-AI). It was shared on X by @vibecadding.
@@ -15,10 +15,10 @@
 ## Earlier searches for macrolensed GRB pairs (separate bursts, days to years apart)
 All of these were null:
 - Nemiroff et al. 1994 (BATSE), Li & Li 2014 (BATSE 5B, arXiv:1406.3102).
-- Veres et al. 2009 and Davidson et al. 2011 (early GBM).
+- Earlier GBM pair searches are cited in Ahlgren & Larsson 2020. I did not check them directly.
 - Ahlgren & Larsson 2020 (arXiv:2006.07095): 2,700 GBM GRBs over 11 yr, staged cuts on position, time-averaged spectrum and duration, then light curve, then time-resolved spectra.
-  - No convincing candidate. Three possible pairs were judged likely spurious.
-  - Goldstein et al. 2011 mentioned GRB 080804A / 081109A, which failed the spectral cut (as cited by Ahlgren & Larsson 2020).
+  - No convincing candidate.
+  - Ahlgren & Larsson 2020 also note one previously mentioned pair, GRB 080804A / 081109A, which fails their spectral cut.
 - Swift/XRT × galaxy-cluster cross-match (arXiv:2604.06311, 2026): 17 cluster-lensed (singly imaged, magnified) candidates, but no multiply imaged pair.
 - Expected rate of galaxy-scale strong lensing: about 1 in 10^3 GRBs (Mao 1992; Oguri 2019). Over the GBM era that is about 1–3 pairs, if both images were detected.
 

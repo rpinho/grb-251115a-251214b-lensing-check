@@ -134,3 +134,15 @@ D6 (2026-12-12, referee R1 major M1; a correction to match the frozen text, made
   - The light-curve statistics use one function (compare_fast) throughout.
   - The stretch fit now lives in committed code (src/t2_stretch.py).
   - The LC-spectrum correlation is measured from the null pairs.
+D7 (2026-12-12, after referee R2, post-outcome corrections):
+- Floor bursts:
+  - D6 had wrongly dropped non-GBM localisations that sit at the 1.000 deg floor.
+  - The sample now takes each of the 202 floor bursts' LOC_SRC from its GBM tcat header (src/get_locsrc.py).
+  - 8 are non-GBM: 3 LAT, 3 IPN, 1 MAXI, 1 Swift BAT. They are restored.
+  - N_pos = 0.841 (capped). Observed overlaps: 2 (this pair and bn241223506 / bn251118855).
+- D3 factor:
+  - Changed after R1 m1 from 2.146 sigma (24.5 deg) to 1.42 x r68 (16.2 deg), because GBM radii are 68% containment radii.
+  - T1 is PASS either way.
+- Correlation factor:
+  - Now P(spec | LC as good as observed) / P(spec), replacing the T2-bar-based ratio.
+  - Also added: the 95% upper bound on the empirical joint rate.

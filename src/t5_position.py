@@ -4,7 +4,10 @@ from astropy.table import Table
 t = Table.read("raw/fermi/fermigbrst.csv")
 e = np.asarray(t["error_radius"], float); ra = np.radians(np.asarray(t["ra"], float)); de = np.radians(np.asarray(t["dec"], float))
 mjd = np.asarray(t["trigger_time"], float)
-m = (e < 0.999) & np.isfinite(e)   # D6: exclude the GBM-only 1.000 deg floor
+import os
+_ls = json.load(open("results/locsrc_floor.json")) if os.path.exists("results/locsrc_floor.json") else {}
+_floor_nongbm = np.array([("GBM" not in str(_ls.get(str(n), "GBM"))) for n in t["trigger_name"]])
+m = np.isfinite(e) & ((e < 0.999) | ((e >= 0.999) & (e <= 1.001) & _floor_nongbm))   # D6+D7: drop GBM-only floor, keep non-GBM LOC_SRC
 ra, de, e, mjd, nm = ra[m], de[m], e[m], mjd[m], np.asarray(t["trigger_name"])[m]
 o = np.argsort(mjd); ra, de, e, mjd, nm = ra[o], de[o], e[o], mjd[o], nm[o]
 N = len(e)

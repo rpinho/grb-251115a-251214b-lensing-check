@@ -1,8 +1,8 @@
 {
- "n_well_localised": 917,
- "n_pairs_1to1000d": 115074,
- "N_pos_expected": 0.683159302346,
- "n_overlapping_pairs": 1,
+ "n_well_localised": 925,
+ "n_pairs_1to1000d": 117073,
+ "N_pos_expected": 0.8414057702870334,
+ "n_overlapping_pairs": 2,
  "N_pos_expected_tight": 0.1092055106179333,
  "n_pairs_tight": 94481,
  "n_overlapping_tight": 1,

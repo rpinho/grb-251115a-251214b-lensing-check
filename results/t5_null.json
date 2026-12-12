@@ -18,7 +18,7 @@
  "spec_n_bursts": 359,
  "spec_n_pairs": 64261,
  "f_spec": 0.09084825944196324,
- "N_pos": 0.683159302346,
+ "N_pos": 0.8414057702870334,
  "npeaks_target_A": 4,
  "npeaks_target_B": 4,
  "peak_class_hist": [
@@ -147,15 +147,15 @@
   "ratio_pass_fail": 1.3837447354315813
  },
  "overlap_pairs_note": "GBM-only 1.000 deg pairs, outside the frozen T5(d) sample (D6); shown for illustration only",
- "N_exp_multi": 6.859566521644114e-05,
+ "N_exp_multi": 8.448510959535947e-05,
  "N_exp_multi_ub95": 0.0001196518036533321,
  "p_global_multi_ub95": 0.00011964464566172062,
- "N_exp_obs": 0.000148953200495328,
- "p_global_obs": 0.0001489421075181463,
- "N_exp_obs_ub95": 0.00018940000084019228,
- "p_global_obs_ub95": 0.00018938206579233174,
+ "N_exp_obs": 0.0001834565993160032,
+ "p_global_obs": 0.0001834397721831582,
+ "N_exp_obs_ub95": 0.00023327246376072107,
+ "p_global_obs_ub95": 0.00023324525785506367,
  "N_exp_a": 0.0,
  "p_global_a": 0.0,
- "N_exp_a_ub95": 0.0001555222614860294,
- "p_global_a_ub95": 0.0001555101685259963
+ "N_exp_a_ub95": 0.00019154731227850373,
+ "p_global_a_ub95": 0.00019152896826335475
 }
