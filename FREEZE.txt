@@ -1,0 +1,92 @@
+FREEZE: independent public-data test of the lensed pair GRB 251115A / GRB 251214B
+Written 2026-12-12, before any GCN text, Fermi GBM, Swift or catalogue data was read or downloaded.
+The only inputs read so far: the Skydex claim page (raw/skydex/) and the literature in PRIOR_ART.md.
+Claim credit: Cameron Buccellato (@vibecadding, GitHub @astronomy-AI), Skydex.
+
+SCOPE
+- Tested here, from public localisations, Fermi GBM data and the GBM burst catalogue:
+  position, prompt light curve, prompt spectrum, the plausibility of the time delay, and the chance-coincidence rate.
+- Not tested: the Swift-XRT "Source 4" association, the UVOT "Image 1", the VLT lens galaxy and the SIE fit.
+  The verdict covers only what is tested here, and says so.
+
+DATA (all public)
+- GCN Circulars (gcn.nasa.gov JSON) for both bursts: Fermi GBM, Fermi LAT, Swift, IPN and optical.
+- HEASARC fermigbrst catalogue: positions, error radius, localisation source, T90, fluence,
+  time-integrated spectral fits, detector mask.
+- Fermi GBM daily or trigger data: CTIME and TTE NaI files for bn251115139, bn251214377 and the control bursts.
+
+T1 POSITION
+- Step 1: take the best public localisation of each burst.
+  - 251214B: Swift XRT/UVOT, arcsec.
+  - 251115A: the best non-GBM localisation in the GCNs (LAT or IPN), otherwise GBM with 3.7 deg systematics added in quadrature.
+- Step 2, PASS: the 251214B position lies inside the 251115A 90% region, and the two GBM localisations are mutually consistent at 90%.
+- Step 2, FAIL: the 251214B position lies outside the 251115A 90% region.
+- Step 2, also FAIL: a GCN identifies a fading X-ray or optical afterglow of 251115A whose position excludes the 251214B position.
+  - "Excludes" means the separation is more than 10" beyond the combined 90% errors.
+  - The bound is 10" because galaxy-scale image separations are below about 5".
+- Report the chance probability that an unrelated arcsec-localised burst lands in the 251115A region: area / 4pi.
+
+T2 LIGHT CURVE (own code, GBM vs GBM)
+- Data:
+  - NaI detectors: those in the catalogue detector mask, at most the 3 brightest, summed.
+  - Energy: CTIME channels 1–4 (about 12–300 keV).
+  - Bins: 64 ms and 256 ms.
+- Background: polynomial of order ≤ 2, fit to [-60, -5] s and [T90_end + 10, T90_end + 80] s.
+- Window: [t90_start − 0.2 T90, t90_start + 1.2 T90] of the brighter burst A (251115A).
+- Model: B_net(t) = A_net(t + tau) / mu.
+  - mu: fit by weighted least squares.
+  - tau: fit on a 64 ms grid within ±T90/2.
+  - The variance uses both bursts' counts, background included: var = var_B + var_A / mu^2.
+- Statistic: chi2 p-value at 256 ms and at 64 ms, plus Pearson r at 256 ms.
+- Secondary (target pair only): a free stretch s on the time axis.
+- PASS: p ≥ 0.01 at both 256 ms and 64 ms.
+- FAIL: p < 0.001 at either binning. Between those thresholds, the test is MARGINAL.
+- Optional cross-check if time allows: Swift BAT 251214B against GBM 251115A. Not part of the verdict.
+
+T3 SPECTRUM
+- Use the catalogue time-integrated fluence fits (Comptonized preferred; Band if Comp is missing) for both bursts.
+- Consistency is checked on alpha and on log10(Epeak), using 1-sigma errors symmetrised and combined in quadrature.
+- PASS: both within 2 sigma. FAIL: either beyond 3 sigma. Between those, MARGINAL.
+- If either burst lacks a catalogue fit, T3 = UNDETERMINED.
+  - In that case, also report GCN-reported Epeak values and own count hardness (50–300 / 12–50 keV) as information only.
+
+T4 TIME DELAY
+- Model: singular isothermal sphere.
+  - Image flux ratio: r = 2.64 (Skydex value), with the leading image the brighter one, as SIS requires.
+  - Delay: dt = (1 + zL)/(2c) × (D_L D_S / D_LS) × 4 theta_E^2 (r − 1)/(r + 1).
+  - Einstein radius: theta_E = 4 pi (sigma/c)^2 D_LS / D_S.
+  - Cosmology: flat LCDM, H0 = 70, Om = 0.3.
+- Grid: sigma 100–400 km/s, zL 0.1–1.5, zS from zL + 0.2 to 6.
+- PASS: 29.2 d lies inside the range reached with sigma in [150, 350] km/s (ordinary galaxies, not clusters).
+- FAIL: 29.2 d needs sigma outside [100, 400] km/s for every zL and zS.
+- Also check: the brighter image (251115A) arrives first. This is required for an SIS double; an SIE can violate it only rarely.
+
+T5 CHANCE COINCIDENCE (the key control)
+- Control sample: fermigbrst bursts with T90 in [3, 60] s and fluence ≥ 1e-6 erg/cm^2, excluding the two targets.
+  - Use a random subset of up to 400 if the downloads are slow. The subset is drawn with numpy seed 1212.
+- (a) Target-specific light-curve null, f_a:
+  - For each control X, dim it to 251214B's net counts in the window, put it on 251214B's own measured background, and Poisson-resample (3 realisations).
+  - Compare each realisation with 251115A using exactly the T2 statistic. Lags and mu are fit freely, as for the target.
+  - f_a = fraction with p256 ≥ p256_obs AND r256 ≥ r256_obs (as good as the real pair on both).
+- (b) Generic pair null, f_LC:
+  - Draw random pairs (X, Y) of controls, up to 20,000 pairs.
+  - The brighter burst is the template. The fainter one is used at its native SNR.
+  - Fraction passing the T2 PASS bar (p256 ≥ 0.01 and p64 ≥ 0.01): f_LC_pass.
+  - Fraction passing as-good-as-observed (p256 ≥ p256_obs and r256 ≥ r256_obs): f_LC_obs.
+- (c) Spectral null, f_spec: the fraction of random control pairs that pass the T3 PASS bar.
+- (d) Positional trials, N_pos:
+  - Over fermigbrst bursts with error radius ≤ 1 deg (non-GBM-only localisation), ordered pairs with 1 d ≤ dt ≤ 1000 d.
+  - N_pos is the expected number of chance overlaps: sum over pairs of pi (e1^2 + e2^2) / 41253 deg^2.
+  - Also report the actual count of overlapping pairs.
+- Expected number of chance pairs as good as this one across the searched set:
+  - N_exp = N_pos × f_LC_obs × f_spec. Use f_a in place of f_LC_obs as a second estimate.
+- Global p ≈ 1 − exp(−N_exp).
+
+VERDICT RULE
+- DISFAVOURS: any of T1, T2, T3 or T4 is FAIL.
+- SUPPORTS: T1–T4 all PASS and N_exp ≤ 0.003 (about 3 sigma global, using only what is tested here).
+- CAN'T TELL: everything else. This covers all PASS with N_exp > 0.003, any MARGINAL or UNDETERMINED test, or data missing.
+- In every case, numbers are reported as measured.
+
+DEVIATIONS
+- Any change after data are touched is logged below, with time and reason. It does not overwrite anything above.
