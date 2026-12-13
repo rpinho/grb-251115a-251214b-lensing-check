@@ -148,3 +148,19 @@ D7 (2026-12-12, after referee R2, post-outcome corrections):
   - Also added: the 95% upper bound on the empirical joint rate.
 - Superseded: D6's statement that all five D4(f) pairs are GBM-only. One pair, bn241223506 / bn251118855, is in the sample (LAT position).
 - Credit, the "@vibecadding" handle: it belongs to the X account that shared the claim. The Skydex author is Cameron Buccellato (GitHub @astronomy-AI).
+D8 (2026-12-13, ADDENDUM frozen before any band-resolved light curve was computed; the summed T2 result was already known):
+- Why: the orchestrator's second brief asks for a light-curve shape match per energy band. Lensing is achromatic, so each band must match on its own.
+- T2b data: the same detectors, background model, window and binning as T2, but one CTIME channel at a time:
+  ch1 11.5-26.6 keV, ch2 26.6-50.4 keV, ch3 50.4-102.4 keV, ch4 102.4-295.7 keV (EBOUNDS of bn251214377 n3).
+- Model: B_band(t) = k_band * A_band(t + tau), with tau fixed at the pair's summed-T2 best fit (target: +0.704 s) and k_band free per band,
+  because the two bursts sit at different detector angles and the response ratio changes with energy.
+- Statistic: chi2 p at 256 ms per band; Fisher's combination of the 4 band p-values.
+- PASS: every band p >= 0.01 and Fisher p >= 0.01. FAIL: any band p < 0.001 or Fisher p < 0.001. Otherwise MARGINAL.
+- Null: the same T2b test on the generic random pairs (T5 b, seed 1212) that pass the summed T2 bar, and separately on the 48 that match
+  at least as well as the target (p256 >= 0.552 and r256 >= 0.842). Report the fraction that also pass T2b.
+- Effect on the verdict (one-sided, because this test was added after the outcome):
+  - T2b FAIL moves the verdict to DISFAVOURS, as any failed test does.
+  - T2b PASS leaves the frozen headline unchanged; N_exp with f_LC multiplied by the T2b pass fraction among the 48 is reported as one more
+    variant row, not as a new headline.
+- Also recorded (no test): the claim's magnification ratio is 2.64 (Skydex). Our summed GBM count ratio is 4.53, which is not a magnification
+  because detector angles differ. The per-band k values are reported for information only.
