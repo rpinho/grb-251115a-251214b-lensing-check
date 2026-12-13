@@ -1,0 +1,11 @@
+You are a strict, independent, blind referee (high-energy astrophysics; GRBs and strong lensing). This is ROUND 4, a focused round on one addendum. Audit the package in `./` only.
+Context: an independent public-data test of the Skydex claim that GRB 251115A and GRB 251214B are lensed images. Rounds 1-3 are in referee/ (R3: ACCEPT_WITH_EDITS). Since then the authors added one test: T2b, a per-energy-band light-curve match, frozen as FREEZE.txt D8 (commit 43a0e27) and run in commit 8869919 (src/t2b_bands.py, results/t2b_bands.json, results/t2b_null_pairs.json, REPORT.md section 2 and the Verdict list, via src/make_report.py). PRIOR_ART.md gained a dated re-check section.
+Discipline: no background subagents; work only inside ./; temp files in ./_referee_audit/; venv from requirements.txt; nice -n 15; <8 GB. raw/ holds the public GBM CTIME files already downloaded (read-only; do not modify). Public HEASARC/GCN/arXiv requests only, gently, <= 30 files.
+Tasks:
+(1) Check git history that D8 was committed before any band-resolved result existed, and that the code implements D8 as written (bands, fixed tau, free k, bars, Fisher, null definitions, one-sided verdict effect).
+(2) Re-implement the target per-band test yourself, independently of src/lc.py where practical, and compare with results/t2b_bands.json.
+(3) Re-run or spot-check the null (at minimum the 48 observed-level pairs) and confirm 44/48 and the bar-level counts, or explain any difference.
+(4) Judge the calibration caveat (per-band chi2 below dof) and whether the report's interpretation ("barely discriminates", variant N_exp 1.68e-4, k flat within 7% recorded for information only) is fair and not overstated. Check REPORT.md, FREEZE.txt and results/*.json for consistency.
+(5) Check the new PRIOR_ART.md re-check section for accuracy.
+(6) Any new FATAL or MAJOR issue.
+Output: ./REFEREE_REPORT_R4.md with a task table, your numbers, any issues (FATAL/MAJOR/MINOR), and a final line exactly one of `VERDICT: ACCEPT`, `VERDICT: ACCEPT_WITH_EDITS`, `VERDICT: REVISE`, `VERDICT: REJECT`.

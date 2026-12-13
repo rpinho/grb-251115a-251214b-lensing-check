@@ -164,3 +164,8 @@ D8 (2026-12-13, ADDENDUM frozen before any band-resolved light curve was compute
     variant row, not as a new headline.
 - Also recorded (no test): the claim's magnification ratio is 2.64 (Skydex). Our summed GBM count ratio is 4.53, which is not a magnification
   because detector angles differ. The per-band k values are reported for information only.
+D9 (2026-12-13, after referee R4; clarifications to D8 made after the T2b result, no recomputation):
+- dof: the code uses n - 2 per band, although only k is fitted at fixed tau (n - 1 would be exact). Kept, because it is conservative (p moves by <= 0.03).
+- A MARGINAL T2b would have left the verdict unchanged and been reported as marginal. Moot, because T2b is PASS.
+- The quoted band edges are those of bn251214377 n3. CTIME edges differ slightly by detector (bn251115139 n6 ch1 is 12.9-28.6 keV).
+- The 44/48 variant is now a row in the REPORT section 6 table, outside the count of 9 variants. It is below 0.003, so the number of variants above the bar is unchanged.

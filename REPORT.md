@@ -1,6 +1,6 @@
 # An independent public-data test of the lensed-GRB claim GRB 251115A / GRB 251214B
 
-**Status: three blind referee rounds; the last returned ACCEPT_WITH_EDITS, and those edits are applied. Not peer-reviewed.**
+**Status: four blind referee rounds (the fourth on the per-band addendum only); the last returned ACCEPT_WITH_EDITS, and those edits are applied. Not peer-reviewed.**
 
 **Claim credit.**
 - The claim was made by Cameron Buccellato (Skydex finder; GitHub @astronomy-AI), who posts as @vibecadding on X according to [Josh Wolk's post](https://x.com/joshuawolk/status/2131791970401910930). The Skydex entry is [skydex.org/grb-251115a-251214b-lensed](https://skydex.org/grb-251115a-251214b-lensed).
@@ -98,8 +98,10 @@
 
 - **It barely discriminates.** Of the 48 random pairs that match as well as the target on the summed light curve, 44 also pass T2b (3 marginal, 1 fail). Of all 9048 pairs passing the summed T2 bar, 7100 pass T2b.
 - Folding the 44/48 pass fraction into f_LC gives N_exp = 1.68e-04. Per D8 this is a variant, not the headline.
-- The per-band χ² values sit below their dof (summed per-band χ² 211 over 272). Faint single channels are close to the Gaussian limit, and the pre-trigger 256 ms native bins are redistributed onto the 64 ms grid. So the absolute p-values are not calibrated; the null fraction is the number that matters.
-- The four k values agree within 7%. That fits an achromatic flux ratio, but detector-angle effects also change with energy, so D8 records k for information only.
+- The per-band χ² values sit below their dof (summed per-band χ² 211 over 272). Part of this is known: in both bursts the pre-trigger 256 ms native bins are a quarter-bin off the analysis grid, and redistributing them correlates neighbouring bins, which lowers the expected χ² by about 5 per band (referee R4). The rest is consistent with a ~1.7σ fluctuation. So the absolute p-values are not calibrated, and the null fraction is the number that matters. The null pairs go through the same code, but their pre-trigger fractions differ, so their calibration is similar, not identical.
+- dof is n − 2, although only k is fitted at fixed τ (n − 1 would be exact). This is conservative and moves p by at most 0.03.
+- CTIME channel edges differ slightly by detector (e.g. ch1 is 12.9–28.6 keV in 251115A n6 and 11.5–26.6 keV in 251214B n3). This adds a small, unmodelled band-to-band difference in k.
+- The four k values agree within 7%, or about 11% with an unbiased (model-weighted) background, per referee R4. The background fit weights bins by observed counts, which biases it low by about one count per bin; per band this matters more than in the summed fit. It raises χ² (conservative for PASS) and leaves the T2b verdict and null fraction unchanged, but it moves k. That fits an achromatic flux ratio, but detector-angle effects also change with energy, so D8 records k for information only.
 
 ## 3. Spectrum (T3): PASS, weak
 
@@ -173,7 +175,7 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 | bn230426853 / bn250725077 | GBM-only, outside sample | 0.626 | 0.55 | -0.16 | PASS | n/a | n/a |
 | bn251118855 / bn241223506 | in frozen sample (LAT position, D7) | 0 | 0.00 | -0.16 | FAIL | 32.6 | 61.1 |
 
-## 6. Sensitivity (post-outcome; D5–D7)
+## 6. Sensitivity (post-outcome; D5–D8)
 
 | assumption | N_exp | p | one-sided |
 |---|---|---|---|
@@ -186,6 +188,7 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 | empirical joint LC+spectrum rate, frozen trials | 4.2e-04 | 4.2e-04 | 3.3σ |
 | empirical joint rate, no cap, x2 Swift-only trials | 2.9e-03 | 2.9e-03 | 2.8σ |
 | empirical joint rate 95% upper, no cap, x2 Swift-only trials | 5.8e-03 | 5.8e-03 | 2.5σ |
+| frozen × T2b pass fraction 44/48 (D8; not counted in the 9 variants) | 1.7e-04 | 1.7e-04 | 3.6σ |
 
 **How the rows are built.**
 - **"No cap":** counts all delays, which matches the search Skydex actually ran (Δt ≥ 1 d, no upper limit).
@@ -210,6 +213,7 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
   - Round 1: REVISE, no fatal issues.
   - Round 2: ACCEPT_WITH_EDITS.
   - Round 3: ACCEPT_WITH_EDITS (cosmetic edits, applied).
+  - Round 4 (the T2b addendum only): ACCEPT_WITH_EDITS; it reproduced the target and all 9,048 null rows exactly, and its minor edits are applied.
   - Reports, prompts and the referees' scripts are in `referee/`.
 
 ## Reproduce
@@ -217,6 +221,6 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 ```
 src/download_targets.sh; python src/get_catalog.py; python src/select_controls.py; src/download_controls.sh; src/retry_versions.sh
 CSV=results/overlap_bursts.csv src/download_list.sh; python src/get_locsrc.py
-python src/t2_target.py; python src/t2_stretch.py; python src/t2b_bands.py (after t5_null.py); python src/t3_spectrum.py; python src/t4_delay.py; python src/t5_position.py
-python src/t5_null.py; python src/refresh_nexp.py; python src/t5_sensitivity.py; python src/fig_t2.py; python src/make_report.py
+python src/t2_target.py; python src/t2_stretch.py; python src/t3_spectrum.py; python src/t4_delay.py; python src/t5_position.py
+python src/t5_null.py; python src/t2b_bands.py; python src/refresh_nexp.py; python src/t5_sensitivity.py; python src/fig_t2.py; python src/make_report.py
 ```

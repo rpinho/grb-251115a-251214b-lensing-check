@@ -51,7 +51,8 @@ The tests and their pass/fail bars were frozen in [FREEZE.txt](FREEZE.txt) befor
   - The dimmed-burst null reproduces Wolk's.
   - What is new: the catalogue spectral null, the joint light-curve and spectrum rate, and the count of positional trials.
 - **A free time-stretch fit prefers s ≈ 1.04.** A real lens needs s = 1, and this is nominally about 2σ away. I don't know if that is real or a systematic.
-- **Review.** It is not peer-reviewed. Three blind clean-room referee rounds reproduced the numbers with their own code: REVISE, then ACCEPT_WITH_EDITS twice, with every edit applied. The reports are in [`referee/`](referee/).
+- **Per-band light curves (added 2026-12-13).** The match holds in each of the four GBM energy bands on its own. But 44 of the 48 chance pairs that match as well on the summed curve also pass, so this test adds almost nothing. It was frozen before I computed it (FREEZE D8).
+- **Review.** It is not peer-reviewed. Four blind clean-room referee rounds reproduced the numbers with their own code: REVISE, then ACCEPT_WITH_EDITS three times (the fourth on the per-band test only), with every edit applied. The reports are in [`referee/`](referee/).
 
 ## Reproduce
 
