@@ -26,6 +26,9 @@ keywords:
   - Fermi GBM
 identifiers:
   - type: doi
+    value: "10.5281/zenodo.25153704"
+    description: "v1.1.0"
+  - type: doi
     value: "10.5281/zenodo.25134302"
     description: "v1.0.0"
   - type: doi
