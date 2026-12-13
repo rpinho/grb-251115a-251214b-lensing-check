@@ -47,6 +47,7 @@
 
 **What is still weak.**
 - T3 and T4 barely discriminate (sections 3 and 4).
+- The per-band light-curve test added on 2026-12-13 (T2b, D8) passes in all four bands, but 44 of the 48 chance pairs that match as well on the summed curve pass it too, so it adds almost nothing (section 2).
 - A free time-stretch fit prefers s ≈ 1.038. Nominally, s = 1 (and with it Skydex's BAT-vs-GBM s = 0.9992 ± 0.0015) sits about 2.1σ away. A true lens requires s = 1.
 
 ## 1. Position (T1): PASS
@@ -83,6 +84,22 @@
 - **Robustness (referee R1):** varying the background order (0–2), widening the windows, adding n5 for B, or dropping n6 for A gives p256 = 0.43–0.56, r256 = 0.842–0.849, and τ = +0.704 s in every case.
 - **The T2 PASS bar does not discriminate.** 51% of unrelated bursts dimmed to 251214B's signal-to-noise also pass it (Section 5a). What separates this pair from chance is matching *as well as observed* on both p and r.
 - **Stretch.** The profile is bumpy and non-monotonic (secondary minima near s ≈ 0.998 and 1.02), likely a 256 ms bin-phase effect, so the ~2σ figure is nominal. Bloom's GBM-vs-GBM 1.01 ± 0.03 is consistent with s = 1. Either GBM-vs-GBM stretch is limited by systematics (different detector angles and backgrounds), or the BAT-vs-GBM ±0.0015 is too small. I can't tell which.
+
+**Per-band match (T2b, FREEZE D8, added 2026-12-13 after the outcome).**
+- One CTIME channel at a time, τ fixed at +0.704 s, k free per band. PASS needs every band p ≥ 0.01 and Fisher p ≥ 0.01.
+- Result: **PASS**, Fisher p = 0.997.
+
+| band | χ² / dof | p (256 ms) | k (count ratio B/A) |
+|---|---|---|---|
+| ch1 | 43.5 / 68 | 0.99 | 0.220 |
+| ch2 | 51.5 / 68 | 0.93 | 0.236 |
+| ch3 | 61.7 / 68 | 0.69 | 0.228 |
+| ch4 | 54.7 / 68 | 0.88 | 0.230 |
+
+- **It barely discriminates.** Of the 48 random pairs that match as well as the target on the summed light curve, 44 also pass T2b (3 marginal, 1 fail). Of all 9048 pairs passing the summed T2 bar, 7100 pass T2b.
+- Folding the 44/48 pass fraction into f_LC gives N_exp = 1.68e-04. Per D8 this is a variant, not the headline.
+- The per-band χ² values sit below their dof (summed per-band χ² 211 over 272). Faint single channels are close to the Gaussian limit, and the pre-trigger 256 ms native bins are redistributed onto the 64 ms grid. So the absolute p-values are not calibrated; the null fraction is the number that matters.
+- The four k values agree within 7%. That fits an achromatic flux ratio, but detector-angle effects also change with energy, so D8 records k for information only.
 
 ## 3. Spectrum (T3): PASS, weak
 
@@ -188,10 +205,11 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 ## Pre-registration and record
 
 - **Freeze.** FREEZE.txt (commit 0e990be) was written before any data were downloaded. It was written after reading the claim page, which already quotes detailed light-curve statistics. The timestamps are git's own, with no external anchor.
-- **Deviations.** D1–D7 are logged in order and marked pre- or post-outcome.
+- **Deviations.** D1–D8 are logged in order and marked pre- or post-outcome. D8 (the per-band test) was frozen before any band-resolved light curve was computed, but after the summed result was known.
 - **Referee.**
   - Round 1: REVISE, no fatal issues.
   - Round 2: ACCEPT_WITH_EDITS.
+  - Round 3: ACCEPT_WITH_EDITS (cosmetic edits, applied).
   - Reports, prompts and the referees' scripts are in `referee/`.
 
 ## Reproduce
@@ -199,6 +217,6 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 ```
 src/download_targets.sh; python src/get_catalog.py; python src/select_controls.py; src/download_controls.sh; src/retry_versions.sh
 CSV=results/overlap_bursts.csv src/download_list.sh; python src/get_locsrc.py
-python src/t2_target.py; python src/t2_stretch.py; python src/t3_spectrum.py; python src/t4_delay.py; python src/t5_position.py
+python src/t2_target.py; python src/t2_stretch.py; python src/t2b_bands.py (after t5_null.py); python src/t3_spectrum.py; python src/t4_delay.py; python src/t5_position.py
 python src/t5_null.py; python src/refresh_nexp.py; python src/t5_sensitivity.py; python src/fig_t2.py; python src/make_report.py
 ```

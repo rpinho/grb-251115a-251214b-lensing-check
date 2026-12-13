@@ -1,10 +1,11 @@
 """Build REPORT.md from results/*.json."""
 import json
 t2=json.load(open('results/t2_target.json')); t3=json.load(open('results/t3_spectrum.json')); t4=json.load(open('results/t4_delay.json'))
-p=json.load(open('results/t5_position.json')); n=json.load(open('results/t5_null.json')); s=json.load(open('results/t5_sensitivity.json'))
+p=json.load(open('results/t5_position.json')); b=json.load(open('results/t2b_bands.json')); n=json.load(open('results/t5_null.json')); s=json.load(open('results/t5_sensitivity.json'))
 A=t3['bn251115139']; B=t3['bn251214377']; mm=n['stratified']['multi_multi']; ss=n['stratified']['single_single']; c=n['lc_spec_correlation']
 ov=n['overlap_pairs']; T=s['table']; fr=T[0]
 zmin=min(r['z_one_sided'] for r in T); zmax=max(r['z_one_sided'] for r in T); pmin=min(r['p'] for r in T); pmax=max(r['p'] for r in T)
+bandrows='\n'.join(f"| {n} | {v['chi256']:.1f} / {v['dof']} | {v['p256']:.2f} | {v['k']:.3f} |" for n,v in b['target']['bands'].items())
 def ovlab(o): return "in frozen sample (LAT position, D7)" if 'bn241223506' in (o['template'], o['other']) else "GBM-only, outside sample"
 ovrows="\n".join(f"| {o['template']} / {o['other']} | {ovlab(o)} | {o['p256']:.3g} | {o['p64']:.2f} | {o['r256']:.2f} | {o['T2']} | {('%.1f'%o['z_logEp']) if o['z_logEp'] is not None else 'n/a'} | {('%.1f'%o['z_alpha']) if o['z_alpha'] is not None else 'n/a'} |" for o in ov)
 srows="\n".join(f"| {r['label']} | {r['N_exp']:.1e} | {r['p']:.1e} | {r['z_one_sided']:.1f}σ |" for r in T)
@@ -58,6 +59,7 @@ R=f"""# An independent public-data test of the lensed-GRB claim GRB 251115A / GR
 
 **What is still weak.**
 - T3 and T4 barely discriminate (sections 3 and 4).
+- The per-band light-curve test added on 2026-12-13 (T2b, D8) passes in all four bands, but {b['null_obs']['pass_']} of the {b['null_obs']['n']} chance pairs that match as well on the summed curve pass it too, so it adds almost nothing (section 2).
 - A free time-stretch fit prefers s ≈ {t2['stretch']:.3f}. Nominally, s = 1 (and with it Skydex's BAT-vs-GBM s = 0.9992 ± 0.0015) sits about {t2['stretch_tension_vs_skydex_sigma']:.1f}σ away. A true lens requires s = 1.
 
 ## 1. Position (T1): PASS
@@ -94,6 +96,19 @@ R=f"""# An independent public-data test of the lensed-GRB claim GRB 251115A / GR
 - **Robustness (referee R1):** varying the background order (0–2), widening the windows, adding n5 for B, or dropping n6 for A gives p256 = 0.43–0.56, r256 = 0.842–0.849, and τ = +0.704 s in every case.
 - **The T2 PASS bar does not discriminate.** {n['f_a_bar']*100:.0f}% of unrelated bursts dimmed to 251214B's signal-to-noise also pass it (Section 5a). What separates this pair from chance is matching *as well as observed* on both p and r.
 - **Stretch.** The profile is bumpy and non-monotonic (secondary minima near s ≈ 0.998 and 1.02), likely a 256 ms bin-phase effect, so the ~2σ figure is nominal. Bloom's GBM-vs-GBM 1.01 ± 0.03 is consistent with s = 1. Either GBM-vs-GBM stretch is limited by systematics (different detector angles and backgrounds), or the BAT-vs-GBM ±0.0015 is too small. I can't tell which.
+
+**Per-band match (T2b, FREEZE D8, added 2026-12-13 after the outcome).**
+- One CTIME channel at a time, τ fixed at +{b['target']['tau']:.3f} s, k free per band. PASS needs every band p ≥ 0.01 and Fisher p ≥ 0.01.
+- Result: **{b['target']['verdict']}**, Fisher p = {b['target']['fisher']:.3f}.
+
+| band | χ² / dof | p (256 ms) | k (count ratio B/A) |
+|---|---|---|---|
+{bandrows}
+
+- **It barely discriminates.** Of the {b['null_obs']['n']} random pairs that match as well as the target on the summed light curve, {b['null_obs']['pass_']} also pass T2b ({b['null_obs']['marginal']} marginal, {b['null_obs']['fail']} fail). Of all {b['null_bar']['n']} pairs passing the summed T2 bar, {b['null_bar']['pass_']} pass T2b.
+- Folding the {b['null_obs']['pass_']}/{b['null_obs']['n']} pass fraction into f_LC gives N_exp = {s['table'][0]['N_exp']*b['null_obs']['pass_']/b['null_obs']['n']:.2e}. Per D8 this is a variant, not the headline.
+- The per-band χ² values sit below their dof (summed per-band χ² {sum(v['chi256'] for v in b['target']['bands'].values()):.0f} over {sum(v['dof'] for v in b['target']['bands'].values())}). Faint single channels are close to the Gaussian limit, and the pre-trigger 256 ms native bins are redistributed onto the 64 ms grid. So the absolute p-values are not calibrated; the null fraction is the number that matters.
+- The four k values agree within {100*(max(v['k'] for v in b['target']['bands'].values())/min(v['k'] for v in b['target']['bands'].values())-1):.0f}%. That fits an achromatic flux ratio, but detector-angle effects also change with energy, so D8 records k for information only.
 
 ## 3. Spectrum (T3): PASS, weak
 
@@ -187,10 +202,11 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 ## Pre-registration and record
 
 - **Freeze.** FREEZE.txt (commit 0e990be) was written before any data were downloaded. It was written after reading the claim page, which already quotes detailed light-curve statistics. The timestamps are git's own, with no external anchor.
-- **Deviations.** D1–D7 are logged in order and marked pre- or post-outcome.
+- **Deviations.** D1–D8 are logged in order and marked pre- or post-outcome. D8 (the per-band test) was frozen before any band-resolved light curve was computed, but after the summed result was known.
 - **Referee.**
   - Round 1: REVISE, no fatal issues.
   - Round 2: ACCEPT_WITH_EDITS.
+  - Round 3: ACCEPT_WITH_EDITS (cosmetic edits, applied).
   - Reports, prompts and the referees' scripts are in `referee/`.
 
 ## Reproduce
@@ -198,7 +214,7 @@ GBM catalogue Comptonized fluence fits, from the scat files (D1):
 ```
 src/download_targets.sh; python src/get_catalog.py; python src/select_controls.py; src/download_controls.sh; src/retry_versions.sh
 CSV=results/overlap_bursts.csv src/download_list.sh; python src/get_locsrc.py
-python src/t2_target.py; python src/t2_stretch.py; python src/t3_spectrum.py; python src/t4_delay.py; python src/t5_position.py
+python src/t2_target.py; python src/t2_stretch.py; python src/t2b_bands.py (after t5_null.py); python src/t3_spectrum.py; python src/t4_delay.py; python src/t5_position.py
 python src/t5_null.py; python src/refresh_nexp.py; python src/t5_sensitivity.py; python src/fig_t2.py; python src/make_report.py
 ```
 """

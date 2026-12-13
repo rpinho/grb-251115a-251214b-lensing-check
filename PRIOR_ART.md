@@ -30,6 +30,10 @@ All of these were null:
   - arXiv:2508.21413 re-tests six candidates. Each fails at least one χ² light-curve or count-hardness test.
 - **Lesson for false positives:** two GRB pulses or bursts often look alike at the precision of a correlation coefficient. χ² tests at matched SNR, and time-resolved hardness, are what rejected earlier claims. A faint copy passes χ² easily because of Poisson noise, so the null must be built at matched SNR.
 
+## Re-check, 2026-12-13
+- arXiv (lensed GRB, both burst names) and GCN Circulars for GRB 251115A and GRB 251214B: no paper or circular connects the two bursts or discusses lensing. Search limits: web search and the GCN event pages only; I did not find it, which is not proof that nothing exists.
+- Primary sources for the millilensing candidates named above: GRB 200716C (arXiv:2107.10796), GRB 210812A (arXiv:2110.06065). An afterglow-based lensed-GRB search: arXiv:2111.05552.
+
 ## Review
 - Levan, Gompertz & Smith 2025 (arXiv:2503.19977) review lensing searches in GRBs.
   - They note that structured jets can vary on small enough scales that lensed GRB images need not be identical.
